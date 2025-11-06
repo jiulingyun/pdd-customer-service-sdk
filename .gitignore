@@ -1,0 +1,17 @@
+/.venv
+/.idea
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+/codegen
+/workstation_cache/*
+/test.py
+/logs/*
+/ms-playwright/*
+/data/*
+/config.yaml
+*.db
+*.db-shm
+*.db-wal

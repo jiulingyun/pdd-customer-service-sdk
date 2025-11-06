@@ -1,0 +1,23 @@
+base:
+  open_auth: true  # 是否开启API认证
+  valid_api_key: your_api_key_here  # 请修改为您的API密钥
+browser_manager:
+  default_timeout: 30000
+callback:
+  endpoint: []  # 回调地址列表，例如: ["http://your-server.com/callback"]
+  max_retries: 3
+  retry_delay: 1.0
+  timeout: 10.0
+workstation:
+  initial_url: https://mms.pinduoduo.com/chat-merchant/index.html
+  message_queue_size: 100
+  operation_timeout: 30
+  retry_intervals:
+  - 0.3
+  - 2.1
+  reuse_context: true
+workstation_manager:
+  auto_recovery: true
+  health_check_interval: 5
+  max_workstations: 20
+
