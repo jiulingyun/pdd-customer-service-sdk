@@ -2,7 +2,6 @@
 import asyncio
 import logging
 import os
-import subprocess
 import sys
 from contextlib import asynccontextmanager
 
@@ -18,6 +17,7 @@ from fastapi.responses import JSONResponse
 
 from workstation.workstation import WorkstationConfig
 from workstation.workstation_manager import WorkstationManager
+from utils.playwright_checker import check_and_install_playwright
 
 global VALID_API_KEY  # api key
 global OPEN_AUTH  # 开启验证
@@ -321,28 +321,6 @@ def _print_help():
     print("  python main.py --debug --api_auth=xxxx --api_secret=xxxx")
 
 
-def _check_playwright():
-    # 检查当前运行目录下的  ms-playwright目录是否为空
-    ms_playwright_dir = os.path.join(os.getcwd(), "ms-playwright")
-    data_dir = os.path.join(os.getcwd(), "data")
-
-    if not os.path.exists(ms_playwright_dir):
-        os.makedirs(ms_playwright_dir)
-    if not os.path.exists(data_dir):
-        os.makedirs(data_dir)
-
-    if not os.listdir(ms_playwright_dir):
-        # 如果为空，则下载
-        print("playwright所需要的浏览器未安装，正在准备下载chrome浏览器库")
-        # 设置临时环境变量
-        os_env = os.environ.copy()
-        os_env["PLAYWRIGHT_BROWSERS_PATH"] = ms_playwright_dir
-        run_ret = subprocess.run(["playwright", "install", "chromium"], env=os_env)
-        if run_ret.returncode != 0:
-            print("下载失败，请手动下载chrome浏览器库至该目录下：" + ms_playwright_dir)
-            sys.exit(1)
-        print("chrome浏览器库下载完成，请重新运行本程序！")
-        sys.exit(0)
 
 
 if __name__ == "__main__":
@@ -350,7 +328,8 @@ if __name__ == "__main__":
     VALID_API_KEY = config_manager.get_config("base.valid_api_key", "")
     OPEN_AUTH = config_manager.get_config("base.open_auth", False)
 
-    _check_playwright()
+    # 检查并安装 Playwright 浏览器
+    check_and_install_playwright(logger)
 
     import uvicorn
 
